@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pranjal Upadhyay | AI/ML & Data Science Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            ai: {
+              cyan: '#0284c7',
+              indigo: '#4f46e5',
+              slate: '#0f172a',
+              surface: '#f8fafc',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 80% 20%, rgba(14, 165, 233, 0.12), transparent 45%),
+                  radial-gradient(circle at 15% 80%, rgba(99, 102, 241, 0.10), transparent 40%),
+                  #ffffff;
+    }
+    .card-bright {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 20px -2px rgba(15, 23, 42, 0.05);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .card-bright:hover {
+      transform: translateY(-4px);
+      border-color: #38bdf8;
+      box-shadow: 0 12px 30px -6px rgba(2, 132, 199, 0.14);
+    }
+    .portrait-ring {
+      background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+    }
+    .grid-pattern {
+      background-image: linear-gradient(to right, rgba(15, 23, 42, 0.04) 1px, transparent 1px),
+                        linear-gradient(to bottom, rgba(15, 23, 42, 0.04) 1px, transparent 1px);
+      background-size: 32px 32px;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sky-200 selection:text-slate-900">
+
+  <!-- Navigation -->
+  <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
+    <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
+      <a href="#home" class="font-mono font-semibold text-lg tracking-tight text-slate-900 flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-sky-500 animate-pulse"></span>
+        pranjal<span class="text-sky-600">.ai</span>
+      </a>
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#about" class="hover:text-sky-600 transition-colors">About</a>
+        <a href="#skills" class="hover:text-sky-600 transition-colors">Skills</a>
+        <a href="#projects" class="hover:text-sky-600 transition-colors">Projects</a>
+        <a href="#contact" class="px-4 py-2 rounded-full bg-slate-900 text-white hover:bg-sky-600 transition-colors">
+          Contact
+        </a>
+      </nav>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100" aria-label="Toggle Menu">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+    </div>
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-6 py-4 space-y-3 text-sm font-medium text-slate-700">
+      <a href="#about" class="block hover:text-sky-600">About</a>
+      <a href="#skills" class="block hover:text-sky-600">Skills</a>
+      <a href="#projects" class="block hover:text-sky-600">Projects</a>
+      <a href="#contact" class="block text-sky-600 font-semibold">Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section (Bright with Subtle Neural Network Canvas) -->
+  <section id="home" class="relative min-h-screen flex items-center pt-20 pb-16 hero-gradient overflow-hidden">
+    <canvas id="neuralCanvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-75"></canvas>
+    <div class="absolute inset-0 grid-pattern pointer-events-none"></div>
+
+    <div class="relative z-10 max-w-6xl mx-auto px-6 grid lg:grid-cols-12 gap-12 items-center w-full">
+      <!-- Left Content -->
+      <div class="lg:col-span-7 space-y-6">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-50 border border-sky-200 text-sky-700 text-xs font-mono font-medium">
+          <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+          AI / ML & Data Science Enthusiast
+        </div>
+
+        <h1 class="text-4xl sm:text-6xl font-extrabold tracking-tight text-slate-900 leading-tight">
+          Hi, I’m <span class="text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-indigo-600">Pranjal Upadhyay</span>
+        </h1>
+
+        <p class="text-lg text-slate-600 leading-relaxed max-w-xl">
+          Computer Engineering student at <strong class="text-slate-900 font-semibold">Kathmandu University</strong> (2nd Year, 3rd Sem).
+          Focused on <strong class="text-slate-900 font-semibold">Machine Learning, Computer Vision, and Data Science</strong>—building intelligent systems that connect algorithms with real-world interaction.
+        </p>
+
+        <div class="flex flex-wrap gap-4 pt-2">
+          <a href="#projects" class="px-6 py-3 rounded-xl bg-sky-600 text-white font-semibold hover:bg-sky-700 shadow-lg shadow-sky-600/20 transition-all">
+            View Projects
+          </a>
+          <a href="https://github.com/Pranjal-7745" target="_blank" rel="noopener noreferrer"
+             class="px-6 py-3 rounded-xl bg-white text-slate-800 font-semibold border border-slate-300 hover:border-slate-900 hover:bg-slate-50 transition-all flex items-center gap-2">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" clip-rule="evenodd"/></svg>
+            GitHub Profile
+          </a>
+        </div>
+
+        <div class="pt-4 flex flex-wrap items-center gap-6 text-xs font-mono text-slate-500">
+          <span>[01] Python & C/C++</span>
+          <span>[02] Linux (Ubuntu)</span>
+          <span>[03] Computer Vision</span>
+        </div>
+      </div>
+
+      <!-- Right Portrait Frame -->
+      <div class="lg:col-span-5 flex justify-center">
+        <div class="relative w-72 h-72 sm:w-80 sm:h-80">
+          <div class="absolute -inset-2 rounded-3xl portrait-ring opacity-25 blur-xl"></div>
+          <div class="relative w-full h-full rounded-3xl bg-gradient-to-br from-sky-50 to-indigo-50 border-2 border-white shadow-2xl overflow-hidden flex items-center justify-center">
+            <!-- Replace src with your background-removed PNG file (e.g., pranjal-cutout.png) -->
+            <img
+              src="pranjal-cutout.png"
+              alt="Pranjal Upadhyay"
+              class="w-full h-full object-cover object-top"
+              onerror="this.style.display='none'; document.getElementById('avatarFallback').style.display='flex';"
+            />
+            <div id="avatarFallback" class="hidden flex-col items-center justify-center text-center p-6">
+              <div class="w-24 h-24 rounded-full bg-gradient-to-tr from-sky-500 to-indigo-600 text-white flex items-center justify-center text-3xl font-bold shadow-lg mb-4">
+                PU
+              </div>
+              <p class="text-sm font-semibold text-slate-800">Pranjal Upadhyay</p>
+              <p class="text-xs font-mono text-slate-500 mt-1">Place your cutout photo as<br/><code>pranjal-cutout.png</code></p>
+            </div>
+          </div>
+          <!-- Floating AI Badge -->
+          <div class="absolute -bottom-4 -left-4 bg-white/95 backdrop-blur border border-slate-200 shadow-lg rounded-2xl px-4 py-2.5 flex items-center gap-3">
+            <div class="w-8 h-8 rounded-lg bg-slate-900 text-sky-400 flex items-center justify-center font-mono text-xs font-bold">
+              ML
+            </div>
+            <div>
+              <p class="text-xs font-bold text-slate-900">Currently Learning</p>
+              <p class="text-[11px] font-mono text-slate-500">Machine Learning & DSA</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About & Education Section (Crisp Light + Subtle Dark Contrast Card) -->
+  <section id="about" class="py-24 bg-white border-y border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="font-mono text-xs uppercase tracking-widest text-sky-600 font-semibold mb-2">01 // Background</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">About & Community</h2>
+        </div>
+        <p class="text-slate-500 max-w-md text-sm">
+          Driven by curiosity for how machines learn, perceive, and make decisions from data.
+        </p>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-6">
+        <!-- Education Card -->
+        <div class="card-bright rounded-2xl p-7 md:col-span-2">
+          <div class="inline-flex items-center gap-2 text-xs font-mono text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-4">
+            Education
+          </div>
+          <h3 class="text-xl font-bold text-slate-900">Kathmandu University (KU)</h3>
+          <p class="text-sky-600 font-medium text-sm mt-1">B.E. in Computer Engineering — 2nd Year, 3rd Semester</p>
+          <p class="text-slate-600 text-sm leading-relaxed mt-4">
+            Rather than focusing purely on traditional software development, I am actively building my foundation in
+            <strong class="text-slate-900">Artificial Intelligence, Machine Learning, and Data Science</strong>.
+            I enjoy working close to algorithms, data structures, and computer vision prototypes on Linux (Ubuntu).
+          </p>
+        </div>
+
+        <!-- Dark Contrast Highlight Card for KUCC -->
+        <div class="rounded-2xl p-7 bg-slate-900 text-white shadow-xl flex flex-col justify-between relative overflow-hidden">
+          <div class="absolute top-0 right-0 w-32 h-32 bg-sky-500/20 rounded-full blur-2xl"></div>
+          <div>
+            <div class="inline-flex items-center gap-2 text-xs font-mono text-sky-300 bg-sky-500/15 border border-sky-400/30 px-3 py-1 rounded-full mb-4">
+              Campus Involvement
+            </div>
+            <h3 class="text-xl font-bold">KUCC Member</h3>
+            <p class="text-slate-300 text-sm mt-3 leading-relaxed">
+              Active member of the <strong class="text-white">Kathmandu University Computer Club</strong>.
+              Participated in <strong class="text-sky-300">IT Meet</strong> as a <strong class="text-white">Logistics Member</strong>, helping coordinate and execute one of KU's flagship tech events.
+            </p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-800 font-mono text-xs text-slate-400">
+            Dhulikhel, Kavre • Nepal
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="py-24 bg-slate-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12">
+        <p class="font-mono text-xs uppercase tracking-widest text-sky-600 font-semibold mb-2">02 // Technical Stack</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Skills & Tools</h2>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Languages -->
+        <div class="card-bright rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center font-mono font-bold mb-4">
+            &lt;/&gt;
+          </div>
+          <h3 class="font-bold text-slate-900 mb-3">Programming Languages</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono font-medium">Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono font-medium">C++</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono font-medium">C</span>
+          </div>
+        </div>
+
+        <!-- Focus Areas -->
+        <div class="card-bright rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center font-mono font-bold mb-4">
+            AI
+          </div>
+          <h3 class="font-bold text-slate-900 mb-3">AI / Core CS (Learning)</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-mono font-medium border border-indigo-100">Machine Learning</span>
+            <span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-mono font-medium border border-indigo-100">Data Science</span>
+            <span class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 text-xs font-mono font-medium border border-indigo-100">Computer Vision</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono font-medium">DSA</span>
+          </div>
+        </div>
+
+        <!-- Tools & OS -->
+        <div class="card-bright rounded-2xl p-6">
+          <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center font-mono font-bold mb-4">
+            $_
+          </div>
+          <h3 class="font-bold text-slate-900 mb-3">Tools & Environment</h3>
+          <div class="flex flex-wrap gap-2">
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono font-medium">Linux (Ubuntu)</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono font-medium">Git</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono font-medium">GitHub</span>
+            <span class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-800 text-xs font-mono font-medium">VS Code</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="py-24 bg-white border-t border-slate-200/70">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="mb-12">
+        <p class="font-mono text-xs uppercase tracking-widest text-sky-600 font-semibold mb-2">03 // Selected Work</p>
+        <h2 class="text-3xl sm:text-4xl font-bold text-slate-900">Projects</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-7">
+        <!-- Project 1: Virtual Mouse -->
+        <article class="card-bright rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-mono font-semibold text-sky-700 bg-sky-50 border border-sky-200 px-2.5 py-1 rounded-md">
+                Computer Vision
+              </span>
+              <span class="text-xs font-mono text-slate-400">Completed</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">Virtual Mouse</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mt-3">
+              A touchless cursor control system powered by hand tracking and real-time gesture recognition, allowing users to move and click without physical hardware.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-500">Python • CV</span>
+            <a href="https://github.com/Pranjal-7745/Virtual_Mouse.git" target="_blank" rel="noopener noreferrer"
+               class="text-sm font-semibold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+              GitHub &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 2: AXON HMS -->
+        <article class="card-bright rounded-2xl p-7 flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-mono font-semibold text-indigo-700 bg-indigo-50 border border-indigo-200 px-2.5 py-1 rounded-md">
+                Systems
+              </span>
+              <span class="text-xs font-mono text-slate-400">Completed</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">AXON — Hospital Management System</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mt-3">
+              A structured hospital management system built to streamline patient records, scheduling, and core administrative workflows efficiently.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-slate-100 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-500">C / C++</span>
+            <a href="https://github.com/Pranjal-7745/AXON_HMS.git" target="_blank" rel="noopener noreferrer"
+               class="text-sm font-semibold text-sky-600 hover:text-sky-800 flex items-center gap-1">
+              GitHub &rarr;
+            </a>
+          </div>
+        </article>
+
+        <!-- Project 3: Gesture Controlled Computer System -->
+        <article class="card-bright rounded-2xl p-7 flex flex-col justify-between border-dashed border-2 border-sky-300 bg-sky-50/40">
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <span class="text-xs font-mono font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md">
+                AI / HCI
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-xs font-mono text-sky-700 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-500 animate-ping"></span>
+                In Progress
+              </span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-900">Gesture-Controlled Computer System</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mt-3">
+              Expanding beyond virtual mouse control into a broader gesture-driven interface for navigating applications and executing system shortcuts hands-free.
+            </p>
+          </div>
+          <div class="mt-6 pt-5 border-t border-sky-100 flex items-center justify-between">
+            <span class="text-xs font-mono text-slate-500">Python • ML / CV</span>
+            <span class="text-xs font-mono text-sky-600 font-medium">Active Development</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section (Dark Contrast Anchor) -->
+  <section id="contact" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(14,165,233,0.18),transparent_45%)] pointer-events-none"></div>
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <p class="font-mono text-xs uppercase tracking-widest text-sky-400 font-semibold mb-3">04 // Get In Touch</p>
+      <h2 class="text-3xl sm:text-4xl font-bold mb-4">Let’s connect & build something smart</h2>
+      <p class="text-slate-300 max-w-lg mx-auto mb-8 text-sm sm:text-base">
+        Always open to collaborating on AI/ML projects, learning opportunities, research discussions, or open-source work.
+      </p>
+
+      <div class="flex flex-wrap justify-center gap-4">
+        <a href="mailto:pranjalupadhyay062@gmail.com"
+           class="px-6 py-3 rounded-xl bg-sky-500 text-slate-950 font-semibold hover:bg-sky-400 transition-colors">
+          pranjalupadhyay062@gmail.com
+        </a>
+        <button id="copyEmailBtn"
+                class="px-6 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-medium hover:border-sky-400 transition-colors">
+          Copy Email
+        </button>
+        <a href="https://github.com/Pranjal-7745" target="_blank" rel="noopener noreferrer"
+           class="px-6 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white font-medium hover:border-sky-400 transition-colors">
+          GitHub
+        </a>
+      </div>
+
+      <p id="copyToast" class="mt-4 text-xs font-mono text-sky-300 opacity-0 transition-opacity">
+        Email copied to clipboard!
+      </p>
+
+      <footer class="mt-16 pt-8 border-t border-slate-800 text-xs font-mono text-slate-500 flex flex-col sm:flex-row justify-between items-center gap-2">
+        <span>© <span id="year"></span> Pranjal Upadhyay</span>
+        <span>Kathmandu University • AI / ML & Data Science</span>
+      </footer>
+    </div>
+  </section>
+
+  <!-- Interactive Scripts -->
+  <script>
+    // Current year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile menu toggle
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Copy email button
+    const copyEmailBtn = document.getElementById('copyEmailBtn');
+    const copyToast = document.getElementById('copyToast');
+    copyEmailBtn.addEventListener('click', () => {
+      navigator.clipboard.writeText('pranjalupadhyay062@gmail.com').then(() => {
+        copyToast.classList.remove('opacity-0');
+        setTimeout(() => copyToast.classList.add('opacity-0'), 2200);
+      });
+    });
+
+    // Subtle Neural Network Canvas Animation (Light Theme)
+    const canvas = document.getElementById('neuralCanvas');
+    const ctx = canvas.getContext('2d');
+    let width, height, nodes;
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = document.getElementById('home').offsetHeight;
+    }
+
+    function initNodes() {
+      const count = Math.min(55, Math.floor((width * height) / 22000));
+      nodes = Array.from({ length: count }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        vx: (Math.random() - 0.5) * 0.45,
+        vy: (Math.random() - 0.5) * 0.45,
+        r: Math.random() * 2 + 1.5,
+      }));
+    }
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < nodes.length; i++) {
+        const a = nodes[i];
+        a.x += a.vx;
+        a.y += a.vy;
+        if (a.x < 0 || a.x > width) a.vx *= -1;
+        if (a.y < 0 || a.y > height) a.vy *= -1;
+
+        ctx.beginPath();
+        ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(2, 132, 199, 0.35)';
+        ctx.fill();
+
+        for (let j = i + 1; j < nodes.length; j++) {
+          const b = nodes[j];
+          const dx = a.x - b.x;
+          const dy = a.y - b.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 140) {
+            ctx.beginPath();
+            ctx.moveTo(a.x, a.y);
+            ctx.lineTo(b.x, b.y);
+            ctx.strokeStyle = `rgba(79, 70, 229, ${(1 - dist / 140) * 0.16})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(draw);
+    }
+
+    resize();
+    initNodes();
+    draw();
+    window.addEventListener('resize', () => {
+      resize();
+      initNodes();
+    });
+  </script>
+</body>
+</html>
